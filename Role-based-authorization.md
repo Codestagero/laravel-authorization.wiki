@@ -55,7 +55,7 @@ class ControlAllPanelController extends Controller
     }
 
     #[AuthorizeRole('Administrator')]
-    public function shitDown() {
+    public function shutDown() {
         //
     }
 }
