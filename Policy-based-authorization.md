@@ -105,3 +105,79 @@ The preceding code has the `Guard` contract injected in its constructor method, 
 
 As you may have noticed in the Requirement class, the handler for that requirement is defined by using the `HandledBy` attribute.
 This makes it possible to define a handler for multiple requirements.
+
+## Applying to actions
+
+Policy authorization can be applied to actions and controllers, using the `Authorize` attribute:
+```php
+#[Authorize(AtLeast21Policy::class)]
+class DangerousController
+{
+    public function __invoke()
+    {
+        //
+    }
+}
+```
+
+Sometimes, you may need parameters in order to check for access. 
+For example, you could require a variable age for your policy:
+```php
+#[Authorize(AtLeastAgePolicy::class, ['age' => 21])]
+class DangerousController
+{
+    public function __invoke()
+    {
+        //
+    }
+}
+```
+And inside your policy, add an 'age' parameter to your constructor:
+```php
+<?php
+
+namespace App\Authorization\Policies;
+
+use Codestage\Authorization\Contracts\IPolicy;
+use Codestage\Authorization\Contracts\IRequirement;
+use App\Authorization\Requirements\MinimumAgeRequirement;
+
+class AtLeastAgePolicyimplements IPolicy
+{
+    /**
+     * AtLeastAgePolicyimplements constructor method.
+     *
+     * @param int $age
+     */
+    public function __construct(public readonly int $age)
+    {
+    }
+
+    /**
+     * The list of requirements that need to be fulfilled in order to complete this policy.
+     *
+     * @return array<int, IRequirement>
+     */
+    public function requirements(): array
+    {
+        return [
+            new MinimumAgeRequirement(21)
+        ];
+    }
+}
+```
+
+When applied to actions, you may want to pass route parameters to policies.
+For example:
+```php
+class SomeController extends Controller
+{
+    #[Authorize(PolicyThatRequiresUserProfile::class, ['profile'])]
+    public function __invoke(UserProfile $profile)
+    {
+        //
+    }
+}
+```
+
+> **Note:** This will cause route bindings to be before the policy is run. If the profile in the above example does not exist in the database, the authorization will fail. (`AuthorizationException` thrown)
