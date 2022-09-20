@@ -9,6 +9,7 @@ We have provided a simple way of doing all preparations required for this packag
 ```cmd
 php artisan codestage:install-authorization
 ```
+After the command has run, add the `HasPermissions` trait to your user model class (typically `app/Models/User.php`)
 
 # Manual Installation
 
@@ -72,7 +73,10 @@ Inside your HTTP Kernel, you should add the `AuthorizationMiddleware` to all mid
 
 > **Note 2:** We strongly recommend adding the middleware *before* `SubstituteBindings`. 
 
-### 5. Run migrations
+### 5. `HasPermissions` trait
+Add the `HasPermissions` trait to your user model class (typically `app/Models/User.php`)
+
+### 6. Run migrations
 Run the migrations in order to create the required database schema.
 ```cmd
 php artisan migrate
