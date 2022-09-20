@@ -71,3 +71,9 @@ Inside your HTTP Kernel, you should add the `AuthorizationMiddleware` to all mid
 > **Note 1:** Adding the middleware to the global middleware will not work because of how Laravel request pipeline works. It has to be added to middleware groups (or individual routes if you so choose) in order for authorization to work.
 
 > **Note 2:** We strongly recommend adding the middleware *before* `SubstituteBindings`. 
+
+### 5. Run migrations
+Run the migrations in order to create the required database schema.
+```cmd
+php artisan migrate
+```
