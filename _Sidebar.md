@@ -8,4 +8,5 @@
 #### [Role-based authorization](https://github.com/Codestagero/laravel-authorization/wiki/Role-based-authorization)
 #### [Permission-based authorization](https://github.com/Codestagero/laravel-authorization/wiki/Permission-based-authorization)
 #### [Policy-based authorization](https://github.com/Codestagero/laravel-authorization/wiki/Policy-based-authorization)
+#### [Resource-based authorization](https://github.com/Codestagero/laravel-authorization/wiki/Resource-based-authorization)
 
