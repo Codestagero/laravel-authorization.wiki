@@ -3,14 +3,6 @@ This package is available to be installed through [Composer](https://packagist.o
 composer require codestage/laravel-authorization
 ````
 
-# Automatic Installation
-
-We have provided a simple way of doing all preparations required for this package through a simple command:
-```cmd
-php artisan codestage:install-authorization
-```
-After the command has run, add the `HasPermissions` trait to your user model class (typically `app/Models/User.php`)
-
 # Manual Installation
 
 You can choose to do all that the installation does automatically yourself, by following the manual installation steps:
