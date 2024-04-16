@@ -36,7 +36,24 @@ For example:
 'permissions_enum' => App\Enums\Permission::class
 ```
 
-### 4. Add the middleware to the Kernel
+### 4. Add the middleware
+
+Update your application configuration file `bootstrap/app.php` to add the `AuthorizationMiddleware` to all groups where you want it to apply.
+```php
+return Application::configure(...)
+    ...
+    ->withMiddleware(function (Middleware $middleware) {
+        $middleware->appendToGroup('web', AuthorizationMiddleware::class);
+        $middleware->appendToGroup('api', AuthorizationMiddleware::class);
+    })
+```
+This will check on each request whether the target is decorated with the `Authorize` attribute and perform authentication and authorization accordingly.
+
+
+<details>
+  <summary>If you are using the old application structure, add the middleware to the Kernel</summary>
+  
+
 Inside your HTTP Kernel, you should add the `AuthorizationMiddleware` to all middleware groups. For example:
 
 ```php
@@ -64,6 +81,9 @@ Inside your HTTP Kernel, you should add the `AuthorizationMiddleware` to all mid
 > **Note 1:** Adding the middleware to the global middleware will not work because of how Laravel request pipeline works. It has to be added to middleware groups (or individual routes if you so choose) in order for authorization to work.
 
 > **Note 2:** We strongly recommend adding the middleware *before* `SubstituteBindings`. 
+
+  
+</details>
 
 ### 5. `HasPermissions` trait
 Add the `HasPermissions` trait to your user model class (typically `app/Models/User.php`)
