@@ -49,6 +49,7 @@ return Application::configure(...)
 ```
 This will check on each request whether the target is decorated with the `Authorize` attribute and perform authentication and authorization accordingly.
 
+> **Note:** Adding the middleware to the global middleware will not work because of how Laravel request pipeline works. It has to be added to middleware groups (or individual routes if you so choose) in order for authorization to work.
 
 <details>
   <summary>If you are using the old application structure, add the middleware to the Kernel</summary>
